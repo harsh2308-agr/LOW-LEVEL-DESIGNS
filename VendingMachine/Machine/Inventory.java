@@ -104,6 +104,21 @@ public class Inventory {
         }
     }
 
+    public void restockItem(Product product, int quantity) {
+        List<Product> products = stock.get(product.getType());
+        Product existingProduct = products.stream()
+                .filter(p -> p.getId() == product.getId())
+                .findAny()
+                .orElse(null);
+
+        if (existingProduct != null) {
+            existingProduct.setQuantity(existingProduct.getQuantity() + quantity);
+        } else {
+            products.add(new Product(product.getId(), quantity, product.getType(),
+                    product.getName(), product.getPrice()));
+        }
+    }
+
     public void displayInventory() {
         System.out.println("***************DISPLAY Machine.Inventory:---******************");
         Iterator<PRODUCT_TYPE> iterator = this.stock.keySet().iterator();

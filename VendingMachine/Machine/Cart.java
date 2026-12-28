@@ -35,7 +35,20 @@ public class Cart {
         }
         if(index!=-1)
             this.cart.items.remove(index);
+        this.updateTotalPrice();
+    }
 
+    public void dismantle(Inventory inventory) {
+        for (Product product : this.cart.items) {
+            inventory.restockItem(product, product.getQuantity());
+        }
+        this.clear();
+    }
+
+    public void clear() {
+        this.cart.items.clear();
+        this.cart.totalPrice = 0;
+        cart = null;
     }
 
     private void updateTotalPrice() {
